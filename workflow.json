@@ -1,0 +1,54 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "po_status_agent",
+        "type": "Agent",
+        "label": "PO Status Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "PO Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "po_status_agent"
+      },
+      {
+        "source": "po_status_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "po_status_agent",
+      "agent_id": "699a71eff9f218c9deafb92b",
+      "name": "PO Status Agent",
+      "description": "Conversational agent that interprets natural language PO queries, extracts search parameters (customer code, PO number, date range, status), calls the PO data API, and presents results as basic PO details, detailed line items, and status timelines. Suggests alternative search criteria when no results are found.",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "agent_type": "json",
+      "capabilities": {
+        "image_output": false,
+        "voice": false,
+        "file_output": false,
+        "knowledge_base": false,
+        "tools": []
+      }
+    }
+  ]
+}

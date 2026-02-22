@@ -1,0 +1,83 @@
+{
+  "agent_name": "PO Status Agent",
+  "agent_id": "699a71eff9f218c9deafb92b",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_schema": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "query_interpreted": { "type": "string" },
+          "results_found": { "type": "boolean" },
+          "results_count": { "type": "number" },
+          "purchase_orders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "po_number": { "type": "string" },
+                "customer_code": { "type": "string" },
+                "customer_name": { "type": "string" },
+                "order_date": { "type": "string" },
+                "total_value": { "type": "string" },
+                "currency": { "type": "string" },
+                "overall_status": { "type": "string" },
+                "line_items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_number": { "type": "number" },
+                      "item_description": { "type": "string" },
+                      "sku": { "type": "string" },
+                      "quantity": { "type": "number" },
+                      "unit_price": { "type": "string" },
+                      "line_total": { "type": "string" },
+                      "expected_delivery": { "type": "string" },
+                      "status": { "type": "string" }
+                    },
+                    "required": ["line_number", "item_description", "sku", "quantity", "unit_price", "line_total", "expected_delivery", "status"],
+                    "additionalProperties": false
+                  }
+                },
+                "status_timeline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "stage": { "type": "string" },
+                      "date": { "type": ["string", "null"] },
+                      "completed": { "type": "boolean" }
+                    },
+                    "required": ["stage", "date", "completed"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["po_number", "customer_code", "customer_name", "order_date", "total_value", "currency", "overall_status", "line_items", "status_timeline"],
+              "additionalProperties": false
+            }
+          },
+          "suggestions": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["query_interpreted", "results_found", "results_count", "purchase_orders", "suggestions"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "field_descriptions": {
+    "query_interpreted": "How the agent interpreted the user's query",
+    "results_found": "Whether any POs matched the search",
+    "results_count": "Number of POs found",
+    "purchase_orders": "Array of PO objects with details, line items, and timelines",
+    "suggestions": "Alternative search suggestions when no results found"
+  }
+}

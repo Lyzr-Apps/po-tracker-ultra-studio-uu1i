@@ -1,0 +1,84 @@
+{
+  "agent_name": "PO Status Agent",
+  "agent_id": "699a71eff9f218c9deafb92b",
+  "description": "Conversational agent that interprets natural language PO queries, extracts search parameters (customer code, PO number, date range, status), calls the PO data API, and presents results as basic PO details, detailed line items, and status timelines. Suggests alternative search criteria when no results are found.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "query_interpreted": "string",
+    "results_found": "boolean",
+    "results_count": "number",
+    "purchase_orders": [
+      {
+        "po_number": "string",
+        "customer_code": "string",
+        "customer_name": "string",
+        "order_date": "string",
+        "total_value": "string",
+        "currency": "string",
+        "overall_status": "string",
+        "line_items": [
+          {
+            "line_number": "number",
+            "item_description": "string",
+            "sku": "string",
+            "quantity": "number",
+            "unit_price": "string",
+            "line_total": "string",
+            "expected_delivery": "string",
+            "status": "string"
+          }
+        ],
+        "status_timeline": [
+          {
+            "stage": "string",
+            "date": "string",
+            "completed": "boolean"
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "query_interpreted": "sample string",
+    "results_found": false,
+    "results_count": 0,
+    "purchase_orders": [
+      {
+        "po_number": "sample string",
+        "customer_code": "sample string",
+        "customer_name": "sample string",
+        "order_date": "sample string",
+        "total_value": "sample string",
+        "currency": "sample string",
+        "overall_status": "sample string",
+        "line_items": [
+          {
+            "line_number": 0,
+            "item_description": "sample string",
+            "sku": "sample string",
+            "quantity": 0,
+            "unit_price": "sample string",
+            "line_total": "sample string",
+            "expected_delivery": "sample string",
+            "status": "sample string"
+          }
+        ],
+        "status_timeline": [
+          {
+            "stage": "sample string",
+            "date": "sample",
+            "completed": false
+          }
+        ]
+      }
+    ],
+    "suggestions": [
+      "sample string"
+    ]
+  }
+}
